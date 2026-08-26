@@ -83,10 +83,7 @@ class HardwareSizingCalculator:
         )
 
         required_cores = (
-            profile.benchmark_cores
-            * adjusted_workload
-            / baseline_throughput
-            / TARGET_CPU_UTILIZATION
+            profile.benchmark_cores * adjusted_workload / baseline_throughput / TARGET_CPU_UTILIZATION
         )
 
         required_cores *= (1 + SAFETY_MARGIN)
@@ -103,8 +100,7 @@ class HardwareSizingCalculator:
     ) -> int:
 
         required_ram = (
-            profile.benchmark_ram_gb
-            * multiplier
+            profile.benchmark_ram_gb * multiplier
         )
 
         required_ram *= (1 + SAFETY_MARGIN)
@@ -122,16 +118,13 @@ class HardwareSizingCalculator:
     ) -> int:
 
         transaction_storage_gb = (
-            sizing_input.transactions
-            * profile.disk_mb_per_transaction
-            / 1024
+            sizing_input.transactions * profile.disk_mb_per_transaction / 1024
         )
 
         transaction_storage_gb *= multiplier
 
         total_disk = (
-            BASE_DISK_GB
-            + transaction_storage_gb
+            BASE_DISK_GB + transaction_storage_gb
         )
 
         total_disk *= (1 + SAFETY_MARGIN)
